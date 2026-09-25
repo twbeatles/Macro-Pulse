@@ -31,6 +31,8 @@ class ReportFormatConfigTests(unittest.TestCase):
 
         kr_schedule = get_workflow_schedule("KR", config)
         us_schedule = get_workflow_schedule("US", config)
+        assert kr_schedule is not None
+        assert us_schedule is not None
 
         self.assertEqual(kr_schedule.cron, "07 07 * * 1-5")
         self.assertEqual(kr_schedule.local_time, "16:07 KST")

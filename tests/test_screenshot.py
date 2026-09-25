@@ -27,7 +27,7 @@ class ScreenshotSmokeTests(unittest.TestCase):
                 path = capture()
                 try:
                     self.assertIsNotNone(path)
-                    self.assertTrue(os.path.exists(path))
+                    self.assertTrue(path is not None and os.path.exists(path))
                 finally:
                     if (
                         path

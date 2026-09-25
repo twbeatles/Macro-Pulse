@@ -216,6 +216,8 @@ def fetch_cnbc_quote(symbol, attempts=3, retry_delay=1):
                 raise
             time.sleep(retry_delay)
 
+    if last_error is None:
+        raise RuntimeError(f"CNBC quote request failed for {symbol}")
     raise last_error
 
 

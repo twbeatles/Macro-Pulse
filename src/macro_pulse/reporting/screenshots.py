@@ -1,6 +1,7 @@
 import os
 import shutil
 import time
+from typing import Any
 
 from ..core.artifacts import resolve_output_path
 from ..core.logging import get_logger
@@ -13,19 +14,19 @@ try:
     from selenium.webdriver.support import expected_conditions as EC
     from selenium.webdriver.support.ui import WebDriverWait
 except ImportError:  # pragma: no cover - exercised in environments without selenium
-    webdriver = None
-    Options = None
-    ChromeService = None
-    By = None
-    EC = None
-    WebDriverWait = None
+    webdriver: Any = None
+    Options: Any = None
+    ChromeService: Any = None
+    By: Any = None
+    EC: Any = None
+    WebDriverWait: Any = None
 
 try:
     from webdriver_manager.chrome import ChromeDriverManager
 except (
     ImportError
 ):  # pragma: no cover - exercised in environments without webdriver-manager
-    ChromeDriverManager = None
+    ChromeDriverManager: Any = None
 
 
 logger = get_logger(__name__)
