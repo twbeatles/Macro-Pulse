@@ -15,3 +15,14 @@ test_report.html
 AGENTS.md
 agent.md
 .agent/
+
+# Added by environment hygiene
+.codegraph/
+build/
+dist/
+*.spec
+*.log
+
+
+*.egg-info/
+
