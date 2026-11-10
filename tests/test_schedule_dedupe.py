@@ -3,9 +3,8 @@ import json
 import os
 import sys
 import unittest
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from unittest.mock import patch
-
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "../src"))
 
@@ -16,7 +15,7 @@ class ScheduleDedupeTests(unittest.TestCase):
     def test_skips_when_prior_success_is_delayed_outside_legacy_utc_window(self):
         # GitHub delayed both KR crons by ~6 hours. The old 06:50-10:00 UTC
         # window missed the 13:25 success, so the 13:38 safety-net run sent again.
-        now = datetime(2026, 9, 7, 13, 38, 38, tzinfo=timezone.utc)
+        now = datetime(2026, 9, 7, 13, 38, 38, tzinfo=UTC)
         runs = [
             {
                 "id": 34127349904,
@@ -41,7 +40,7 @@ class ScheduleDedupeTests(unittest.TestCase):
         )
 
     def test_does_not_skip_when_only_current_run_exists(self):
-        now = datetime(2026, 9, 7, 13, 26, 0, tzinfo=timezone.utc)
+        now = datetime(2026, 9, 7, 13, 26, 0, tzinfo=UTC)
         runs = [
             {
                 "id": 34127349904,
@@ -60,7 +59,7 @@ class ScheduleDedupeTests(unittest.TestCase):
         )
 
     def test_skips_in_progress_prior_run_in_lookback_window(self):
-        now = datetime(2026, 9, 7, 7, 37, 10, tzinfo=timezone.utc)
+        now = datetime(2026, 9, 7, 7, 37, 10, tzinfo=UTC)
         runs = [
             {
                 "id": 1,
@@ -81,7 +80,7 @@ class ScheduleDedupeTests(unittest.TestCase):
         )
 
     def test_does_not_skip_failed_prior_run(self):
-        now = datetime(2026, 9, 7, 7, 37, 10, tzinfo=timezone.utc)
+        now = datetime(2026, 9, 7, 7, 37, 10, tzinfo=UTC)
         runs = [
             {
                 "id": 1,
@@ -96,7 +95,7 @@ class ScheduleDedupeTests(unittest.TestCase):
         )
 
     def test_does_not_skip_us_run_after_morning_kr_delivery(self):
-        now = datetime(2026, 9, 7, 21, 28, 10, tzinfo=timezone.utc)
+        now = datetime(2026, 9, 7, 21, 28, 10, tzinfo=UTC)
         runs = [
             {
                 "id": 1,

@@ -4,7 +4,6 @@ import sys
 import tempfile
 import unittest
 
-
 sys.path.append(os.path.join(os.path.dirname(__file__), "../src"))
 
 from macro_pulse.config.report_formats import (
@@ -129,7 +128,7 @@ class ReportFormatConfigTests(unittest.TestCase):
             os.path.dirname(__file__), "../.github/workflows/daily_report.yml"
         )
 
-        with open(workflow_path, "r", encoding="utf-8") as handle:
+        with open(workflow_path, encoding="utf-8") as handle:
             workflow_text = handle.read()
 
         self.assertTrue(workflow_matches_config(workflow_text, config))

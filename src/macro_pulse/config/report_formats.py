@@ -5,7 +5,6 @@ from functools import lru_cache
 from ..core.paths import resolve_project_path
 from ..domain.models import ReportFormatConfig, normalize_report_format_config
 
-
 DEFAULT_REPORT_FORMAT_CONFIG = "config/report_formats.json"
 
 

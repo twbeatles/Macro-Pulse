@@ -1,14 +1,13 @@
 import re
 import time
+from collections.abc import Mapping
 from html import unescape
 from html.parser import HTMLParser
-from typing import Mapping
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from ...core.logging import get_logger
 from ...domain.models import CnbcQuote, ExchangeRates, coerce_cnbc_quote
-
 
 logger = get_logger(__name__)
 
@@ -238,7 +237,7 @@ def fetch_cnbc_data(symbols):
             results[symbol] = fetch_cnbc_quote(symbol)
         except (HTTPError, URLError, TimeoutError, ValueError) as exc:
             logger.error("Failed to fetch CNBC quote for %s: %s", symbol, exc)
-        except Exception as exc:
+        except Exception:
             logger.exception("Unexpected CNBC fetch error for %s", symbol)
 
     return results

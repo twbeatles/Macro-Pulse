@@ -5,7 +5,6 @@ from pathlib import Path
 from ..config.report_formats import load_report_format_config
 from ..domain.models import ReportFormatConfig, normalize_report_format_config
 
-
 SCHEDULE_BLOCK_START = "    # BEGIN GENERATED SCHEDULES"
 SCHEDULE_BLOCK_END = "    # END GENERATED SCHEDULES"
 DEFAULT_DAILY_WORKFLOW_PATH = ".github/workflows/daily_report.yml"

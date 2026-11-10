@@ -14,7 +14,6 @@ from .exchange_rates import build_exchange_snapshots
 from .providers.cnbc import CNBC_FX_SYMBOLS, CNBC_MARKET_SYMBOLS, fetch_cnbc_data
 from .snapshots import build_snapshot
 
-
 logger = get_logger(__name__)
 
 

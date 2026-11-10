@@ -8,7 +8,6 @@ from ..domain.models import CnbcQuote, coerce_cnbc_quote
 from .providers.cnbc import extract_cnbc_exchange_rates
 from .snapshots import build_snapshot
 
-
 logger = get_logger(__name__)
 
 

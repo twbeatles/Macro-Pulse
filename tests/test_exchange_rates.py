@@ -5,7 +5,6 @@ from unittest.mock import MagicMock, patch
 
 import pandas as pd
 
-
 sys.path.append(os.path.join(os.path.dirname(__file__), "../src"))
 
 from macro_pulse.data import market_data
@@ -24,7 +23,7 @@ def make_history(values):
 
 def assert_float_list_almost_equal(test_case, actual, expected):
     test_case.assertEqual(len(actual), len(expected))
-    for actual_value, expected_value in zip(actual, expected):
+    for actual_value, expected_value in zip(actual, expected, strict=True):
         test_case.assertAlmostEqual(_req(actual_value), expected_value)
 
 

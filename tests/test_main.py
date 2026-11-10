@@ -2,10 +2,9 @@ import os
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
-
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "../src"))
 
@@ -24,8 +23,8 @@ class MainTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(app_main.resolve_mode("US"), "US")
 
     def test_resolve_mode_uses_time_window_for_auto_mode(self):
-        kr_time = datetime(2026, 3, 21, 8, tzinfo=timezone.utc)
-        us_time = datetime(2026, 3, 21, 2, tzinfo=timezone.utc)
+        kr_time = datetime(2026, 3, 21, 8, tzinfo=UTC)
+        us_time = datetime(2026, 3, 21, 2, tzinfo=UTC)
 
         self.assertEqual(app_main.resolve_mode("global", now_utc=kr_time), "KR")
         self.assertEqual(app_main.resolve_mode(None, now_utc=us_time), "US")

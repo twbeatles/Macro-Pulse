@@ -4,7 +4,6 @@ import unittest
 import unittest.mock
 from unittest.mock import AsyncMock, patch
 
-
 sys.path.append(os.path.join(os.path.dirname(__file__), "../src"))
 
 from macro_pulse.delivery.notifier import send_telegram_report

@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from enum import StrEnum
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 
 class ValueFormat(StrEnum):
@@ -25,7 +26,7 @@ class CnbcQuote:
     name: str = ""
 
     @classmethod
-    def from_mapping(cls, raw_quote: Mapping[str, Any]) -> "CnbcQuote":
+    def from_mapping(cls, raw_quote: Mapping[str, Any]) -> CnbcQuote:
         return cls(
             name=str(raw_quote.get("name", "")),
             price=float(raw_quote["price"]),
@@ -56,7 +57,7 @@ class ExchangeRates:
         return {pair: self.get(pair) for pair in self._FIELD_BY_PAIR}
 
     @classmethod
-    def from_mapping(cls, raw_rates: Mapping[str, Any]) -> "ExchangeRates":
+    def from_mapping(cls, raw_rates: Mapping[str, Any]) -> ExchangeRates:
         return cls(
             usd_krw=_coerce_optional_float(raw_rates.get("USD/KRW")),
             usd_jpy=_coerce_optional_float(raw_rates.get("USD/JPY")),
@@ -77,7 +78,7 @@ class AssetSnapshot:
     value_format: ValueFormat = ValueFormat.STANDARD_2
 
     @classmethod
-    def from_mapping(cls, raw_item: Mapping[str, Any]) -> "AssetSnapshot":
+    def from_mapping(cls, raw_item: Mapping[str, Any]) -> AssetSnapshot:
         name = str(raw_item["name"])
         value_format = raw_item.get("value_format")
         if isinstance(value_format, ValueFormat):
@@ -116,7 +117,7 @@ class SummarySectionConfig:
     items: list[str]
 
     @classmethod
-    def from_mapping(cls, raw_section: Mapping[str, Any]) -> "SummarySectionConfig":
+    def from_mapping(cls, raw_section: Mapping[str, Any]) -> SummarySectionConfig:
         return cls(
             title=str(raw_section["title"]),
             category=str(raw_section["category"]),
@@ -132,7 +133,7 @@ class WorkflowScheduleConfig:
     weekdays: str
 
     @classmethod
-    def from_mapping(cls, raw_schedule: Mapping[str, Any]) -> "WorkflowScheduleConfig":
+    def from_mapping(cls, raw_schedule: Mapping[str, Any]) -> WorkflowScheduleConfig:
         return cls(
             cron=str(raw_schedule["cron"]),
             local_time=str(raw_schedule["local_time"]),
@@ -149,7 +150,7 @@ class ModeFormatConfig:
     workflow_schedule: WorkflowScheduleConfig | None = None
 
     @classmethod
-    def from_mapping(cls, raw_mode: Mapping[str, Any]) -> "ModeFormatConfig":
+    def from_mapping(cls, raw_mode: Mapping[str, Any]) -> ModeFormatConfig:
         return cls(
             description=str(raw_mode.get("description", "")),
             summary_sections=[
@@ -172,7 +173,7 @@ class ReportFormatConfig:
     modes: dict[str, ModeFormatConfig]
 
     @classmethod
-    def from_mapping(cls, raw_config: Mapping[str, Any]) -> "ReportFormatConfig":
+    def from_mapping(cls, raw_config: Mapping[str, Any]) -> ReportFormatConfig:
         raw_modes = raw_config.get("modes", {})
         modes = {
             str(mode).strip().upper(): ModeFormatConfig.from_mapping(mode_config)

@@ -13,7 +13,6 @@ from ..core.logging import get_logger
 from ..core.paths import PACKAGE_ROOT, resolve_project_path
 from ..domain.models import RenderedAssetSnapshot, ValueFormat, normalize_dataset
 
-
 matplotlib.use("Agg")
 
 logger = get_logger(__name__)

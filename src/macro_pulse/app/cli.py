@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import argparse
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -15,7 +15,6 @@ from ..delivery.notifier import send_telegram_report
 from ..reporting.generator import generate_html_report, generate_telegram_summary
 from ..reporting.screenshots import capture_screenshots
 
-
 load_dotenv()
 configure_logging()
 
@@ -27,7 +26,7 @@ def resolve_mode(market_arg: str | None, now_utc: datetime | None = None) -> str
     if normalized in {"KR", "US"}:
         return normalized
 
-    current_time = now_utc or datetime.now(timezone.utc)
+    current_time = now_utc or datetime.now(UTC)
     return "KR" if 7 <= current_time.hour < 20 else "US"
 
 

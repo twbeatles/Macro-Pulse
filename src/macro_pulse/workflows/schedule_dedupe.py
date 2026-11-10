@@ -3,9 +3,9 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import datetime, timedelta, timezone
-from typing import Any, Mapping, Sequence
-
+from collections.abc import Mapping, Sequence
+from datetime import UTC, datetime, timedelta
+from typing import Any
 
 DEFAULT_LOOKBACK_HOURS = 6
 ACTIVE_STATUSES = frozenset({"in_progress", "queued", "waiting", "pending", "requested"})
@@ -17,7 +17,7 @@ def parse_github_datetime(value: str | None) -> datetime | None:
     normalized = value[:-1] + "+00:00" if value.endswith("Z") else value
     parsed = datetime.fromisoformat(normalized)
     if parsed.tzinfo is None:
-        return parsed.replace(tzinfo=timezone.utc)
+        return parsed.replace(tzinfo=UTC)
     return parsed
 
 
@@ -35,7 +35,7 @@ def should_skip_duplicate_delivery(
     without colliding with the later US close (~14h after KR).
     """
     if now.tzinfo is None:
-        now = now.replace(tzinfo=timezone.utc)
+        now = now.replace(tzinfo=UTC)
 
     since = now - timedelta(hours=lookback_hours)
     current_id = int(current_run_id)
@@ -59,7 +59,7 @@ def should_skip_duplicate_delivery(
 
 def _parse_now(value: str | None) -> datetime:
     if not value:
-        return datetime.now(timezone.utc)
+        return datetime.now(UTC)
     parsed = parse_github_datetime(value)
     if parsed is None:
         raise ValueError(f"Invalid --now timestamp: {value}")

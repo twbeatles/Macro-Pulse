@@ -3,12 +3,10 @@ import sys
 import unittest
 from unittest.mock import MagicMock, patch
 
-
 sys.path.append(os.path.join(os.path.dirname(__file__), "../src"))
 
 from macro_pulse.data.providers import cnbc as cnbc_fetcher
 from macro_pulse.domain.models import ExchangeRates
-
 
 SAMPLE_QUOTE_HTML = """
 <html>

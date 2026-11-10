@@ -125,7 +125,7 @@ def wait_for_marketmap_svg(driver, timeout=40):
         try:
             logger.info("Waiting for rendered SVG in: %s", selector)
 
-            def svg_ready(_driver):
+            def svg_ready(_driver, selector=selector):
                 wrapper = _driver.find_element(By.CSS_SELECTOR, selector)
                 if not wrapper.is_displayed():
                     return False

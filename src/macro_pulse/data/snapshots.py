@@ -7,9 +7,9 @@ from ..domain.models import AssetSnapshot, ValueFormat
 
 def build_snapshot(
     name: str,
-    price: float | int | None = None,
-    change: float | int | None = None,
-    change_pct: float | int | None = None,
+    price: float | None = None,
+    change: float | None = None,
+    change_pct: float | None = None,
     history: Sequence[float | int] | None = None,
     *,
     ticker: str | None = None,

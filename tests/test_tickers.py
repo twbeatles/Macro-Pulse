@@ -4,7 +4,6 @@ import unittest
 
 import yfinance as yf
 
-
 sys.path.append(os.path.join(os.path.dirname(__file__), "../src"))
 
 from macro_pulse.data.market_data import YF_TICKERS

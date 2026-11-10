@@ -2,7 +2,6 @@ import os
 import sys
 import unittest
 
-
 sys.path.append(os.path.join(os.path.dirname(__file__), "../src"))
 
 from macro_pulse.data.providers.cnbc import CNBC_QUOTES, fetch_cnbc_data
