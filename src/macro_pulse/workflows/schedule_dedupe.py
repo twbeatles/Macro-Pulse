@@ -8,7 +8,9 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 DEFAULT_LOOKBACK_HOURS = 6
-ACTIVE_STATUSES = frozenset({"in_progress", "queued", "waiting", "pending", "requested"})
+ACTIVE_STATUSES = frozenset(
+    {"in_progress", "queued", "waiting", "pending", "requested"}
+)
 
 
 def parse_github_datetime(value: str | None) -> datetime | None:

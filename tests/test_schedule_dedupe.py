@@ -75,9 +75,7 @@ class ScheduleDedupeTests(unittest.TestCase):
             },
         ]
 
-        self.assertTrue(
-            should_skip_duplicate_delivery(runs, current_run_id=2, now=now)
-        )
+        self.assertTrue(should_skip_duplicate_delivery(runs, current_run_id=2, now=now))
 
     def test_does_not_skip_failed_prior_run(self):
         now = datetime(2026, 9, 7, 7, 37, 10, tzinfo=UTC)

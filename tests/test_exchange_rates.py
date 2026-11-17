@@ -118,8 +118,11 @@ class ExchangeRateCalculationTests(unittest.TestCase):
         expected_jpy_krw = (1330.0 / 150.0) * 100
         previous_jpy_krw = (1328.0 / 149.0) * 100
         self.assertAlmostEqual(_req(jpy_krw.price), expected_jpy_krw)
-        self.assertAlmostEqual(_req(jpy_krw.change), expected_jpy_krw - previous_jpy_krw)
-        self.assertAlmostEqual(_req(jpy_krw.change_pct),
+        self.assertAlmostEqual(
+            _req(jpy_krw.change), expected_jpy_krw - previous_jpy_krw
+        )
+        self.assertAlmostEqual(
+            _req(jpy_krw.change_pct),
             ((expected_jpy_krw - previous_jpy_krw) / previous_jpy_krw) * 100,
         )
         assert_float_list_almost_equal(
@@ -131,8 +134,11 @@ class ExchangeRateCalculationTests(unittest.TestCase):
         expected_eur_krw = 1330.0 * 1.08
         previous_eur_krw = 1328.0 * 1.07
         self.assertAlmostEqual(_req(eur_krw.price), expected_eur_krw)
-        self.assertAlmostEqual(_req(eur_krw.change), expected_eur_krw - previous_eur_krw)
-        self.assertAlmostEqual(_req(eur_krw.change_pct),
+        self.assertAlmostEqual(
+            _req(eur_krw.change), expected_eur_krw - previous_eur_krw
+        )
+        self.assertAlmostEqual(
+            _req(eur_krw.change_pct),
             ((expected_eur_krw - previous_eur_krw) / previous_eur_krw) * 100,
         )
         assert_float_list_almost_equal(
@@ -144,8 +150,11 @@ class ExchangeRateCalculationTests(unittest.TestCase):
         expected_cny_krw = 1330.0 / 7.2
         previous_cny_krw = 1328.0 / 7.1
         self.assertAlmostEqual(_req(cny_krw.price), expected_cny_krw)
-        self.assertAlmostEqual(_req(cny_krw.change), expected_cny_krw - previous_cny_krw)
-        self.assertAlmostEqual(_req(cny_krw.change_pct),
+        self.assertAlmostEqual(
+            _req(cny_krw.change), expected_cny_krw - previous_cny_krw
+        )
+        self.assertAlmostEqual(
+            _req(cny_krw.change_pct),
             ((expected_cny_krw - previous_cny_krw) / previous_cny_krw) * 100,
         )
         self.assertEqual(cny_krw.history, [expected_cny_krw])
@@ -192,13 +201,15 @@ class ExchangeRateCalculationTests(unittest.TestCase):
 
         self.assertAlmostEqual(_req(bonds["Japan 10Y Treasury"].price), 2.184)
         self.assertAlmostEqual(_req(bonds["Japan 10Y Treasury"].change), -0.001)
-        self.assertAlmostEqual(_req(bonds["Japan 10Y Treasury"].change_pct),
+        self.assertAlmostEqual(
+            _req(bonds["Japan 10Y Treasury"].change_pct),
             -0.04576659,
         )
 
         self.assertAlmostEqual(_req(bonds["Korea 10Y Treasury"].price), 3.629)
         self.assertAlmostEqual(_req(bonds["Korea 10Y Treasury"].change), -0.112)
-        self.assertAlmostEqual(_req(bonds["Korea 10Y Treasury"].change_pct),
+        self.assertAlmostEqual(
+            _req(bonds["Korea 10Y Treasury"].change_pct),
             -2.993851911,
         )
 
